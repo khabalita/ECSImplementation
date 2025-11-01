@@ -7,66 +7,65 @@
 extern ColliderMetadataMap metadata_map;
 
 ECS::Entity_t&
-GameObjectFactory_t::createEntity(uint32_t x, uint32_t y, 
-                                  const std::string_view texturePath,
-                                  const std::string_view jsonKey) const 
+GameObjectFactory_t::createEntity(uint32_t x, uint32_t y,
+                                  std::string_view texturePath,
+                                  std::string_view jsonKey) const
 {
-    auto& entity   = m_EntMan.createEntity();
-    
-    // 1. CARGA DE TEXTURA: Usa el path COMPLETO. Resuelve el error de Raylib.
-    auto& ren      = m_EntMan.addComponent<RenderComponent_t>(entity, m_ResMan, std::string(texturePath));
-    auto& phy      = m_EntMan.addComponent<PhysicsComponent_t>(entity);
-    
+    using namespace ECS;
+
+    Entity_t& entity = m_EntMan.createEntity();
+    EntityID_t eid = entity.id;
+
+    // COMPONENTE RENDER
+    auto& ren = m_ComStore.createComponent<RenderComponent_t>(eid, m_ResMan, std::string(texturePath));
+    entity.signature.set(RenderComponent_t::getComponentTypeID());
+
     ren.w = ren.texture->width;
     ren.h = ren.texture->height;
-    phy.posX = x; phy.posY = y;
 
-    // 2. INYECCIÓN DEL COLLIDER: Usa solo la clave JSON. Resuelve la búsqueda de metadatos.
-    
-    auto& col = m_EntMan.addComponent<ColliderComponent_t>(entity);
+    // COMPONENTE PHYSICS
+    auto& phy = m_ComStore.createComponent<PhysicsComponent_t>(eid);
+    phy.posX = x; phy.posY = y;
+    entity.signature.set(PhysicsComponent_t::getComponentTypeID());
+
+    // COMPONENTE COLLIDER
+    auto& col = m_ComStore.createComponent<ColliderComponent_t>(eid);
+    entity.signature.set(ColliderComponent_t::getComponentTypeID());
 
     if (metadata_map.count(std::string(jsonKey))) {
-        
         const auto& bounds = metadata_map.at(std::string(jsonKey));
-        
-        col.xLeft   = bounds.xLeft;
-        col.xRight  = bounds.xRight;
-        col.yUp     = bounds.yUp;
-        col.yDown   = bounds.yDown;
-        
-        std::cout << "[GameObjectFactory] Collider ajustado para: " << jsonKey << "\n";
-        
+        col.xLeft = bounds.xLeft;
+        col.xRight = bounds.xRight;
+        col.yUp = bounds.yUp;
+        col.yDown = bounds.yDown;
+        std::cout << "[Factory] Collider ajustado para: " << jsonKey << "\n";
     } else {
-        
-        col.xLeft   = 0;
-        col.xRight  = ren.w;
-        col.yUp     = 0;
-        col.yDown   = ren.h;
-        
-        std::cerr << "[GameObjectFactory] ADVERTENCIA: Metadatos NO encontrados para clave: " << jsonKey 
-                  << ". Usando BBox completo.\n";
+        col.xLeft = 0;
+        col.xRight = ren.w;
+        col.yUp = 0;
+        col.yDown = ren.h;
+        std::cerr << "[Factory] ADVERTENCIA: sin metadatos para " << jsonKey
+                  << ". Usando bounding box completo.\n";
     }
-    
-    std::cout << "[GameObjectFactory] Entidad creada en (" << x << ", " << y
-              << ") con textura: " << texturePath << "\n";
 
+    std::cout << "[Factory] Entidad creada (" << x << "," << y
+              << ") textura=" << texturePath << "\n";
     return entity;
 }
 
+
 ECS::Entity_t&
 GameObjectFactory_t::createPlayer(uint32_t x, uint32_t y) const {
-    
-    // Ruta que Raylib usa para cargar (path completo)
-    const std::string path = "assets/texture/Player.png"; 
-    
-    // Clave que se usa para buscar en el JSON (solo nombre base)
-    const std::string jsonKey = "Player"; 
+    using namespace ECS;
+    const std::string path = "assets/texture/Player.png";
+    const std::string jsonKey = "Player";
 
-    // Llamamos a createEntity con AMBOS parámetros
-    auto& entity = createEntity(x, y, path, jsonKey); 
-    
-    // Añadimos componentes específicos del jugador
-    m_EntMan.addComponent<InputComponent_t>(entity);
-    
-    return entity;
+    Entity_t& e = createEntity(x, y, path, jsonKey);
+    EntityID_t id = e.id;
+
+    // INPUT COMPONENT
+    auto& input = m_ComStore.createComponent<InputComponent_t>(id);
+    e.signature.set(InputComponent_t::getComponentTypeID());
+
+    return e;
 }

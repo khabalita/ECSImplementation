@@ -1,4 +1,5 @@
 #pragma once
+#include <ECS/util/typealiases.hpp>
 #include <string>
 #include <raylib.h>
 #include <unordered_map>
@@ -22,7 +23,7 @@ struct ResourceManager_t{
     const Texture2D& getTexture(const std::string& filename) const;
 
 private:
-    std::unordered_map<std::string, std::unique_ptr<Texture2D>> m_texture;
+    Hash_t<std::string, std::unique_ptr<Texture2D>> m_texture;
 };
 
 } // namespace ECS

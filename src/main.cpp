@@ -3,9 +3,9 @@
 #include <ECS/man/entitymanager.hpp>
 #include <Game/sys/render.tpp>
 #include <Game/sys/collision.tpp>
-#include <Game/sys/input.tpp>
+#include <Game/sys/input.cpp>
 #include <Game/sys/spawn.tpp>
-#include <Game/sys/physics.tpp>
+#include <Game/sys/physics.cpp>
 #include <Game/sys/movement.tpp>
 #include <Game/cmp/collider.hpp>
 #include <Game/util/gameobjectfactory.hpp>
@@ -36,6 +36,7 @@ int main (){
 
         ECS::Keyboard_t keyboard;
         ECS::EntityManager_t EntityMan;
+        ECS::ComponentStorage_t CompStorage;
         ECS::ResourceManager_t ResourceMan;
 
         // ----------------------------------------------------
@@ -53,17 +54,8 @@ int main (){
         //  INICIALIZADOR DE FABRICAS
         // ----------------------------------------------------
 
-        GameObjectFactory_t GOFactory { EntityMan, ResourceMan};
+        GameObjectFactory_t GOFactory { EntityMan, CompStorage, ResourceMan};
         GOFactory.createPlayer(50, 200);
-        GOFactory.createSpawner(200, 1,
-            [&](const SpawnerComponent_t& sp){ //funcion lambda (explorar mas tarde)
-                const auto* esp = EntityMan.getEntityByID( sp.getEntityID() );
-                if(!esp) return;
-                const auto* phy = esp->getComponent<PhysicsComponent_t>();
-                if (!phy) return;
-                auto& entity = GOFactory.createPlayer(phy->posX, phy->posY);
-                std::cout << "Test Lambda \n";
-        }); 
 
         // ----------------------------------------------------
         //  BUCLE PRINCIPAL DE JUEGO
