@@ -2,10 +2,10 @@
 #include <cstdint>
 #include <memory>
 #include <ECS/util/typealiases.hpp>
+#include <Game/cmp/position.hpp> 
 
 //struct EntityManager_t;
 struct RenderComponent_t;
-struct PhysicsComponent_t;
 
 template <typename GameCTX_t>
 struct RenderSystem_t {
@@ -16,7 +16,7 @@ struct RenderSystem_t {
     void beginFrame() const;
     void endFrame() const;
     void drawAllEntities(const GameCTX_t& g) const;
-    void drawEntity(const RenderComponent_t& ren, const PhysicsComponent_t& phy) const;
+    void drawEntity(const RenderComponent_t& ren, const PositionComponent_t& pos) const;
 
 private:
     uint32_t m_width;

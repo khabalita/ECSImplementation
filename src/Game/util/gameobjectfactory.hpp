@@ -3,6 +3,7 @@
 #include <Game/cmp/collider.hpp>
 #include <Game/cmp/input.hpp>
 #include <Game/cmp/physics.hpp>
+#include <Game/cmp/position.hpp>
 #include <Game/cmp/render.hpp>
 #include <Game/cmp/spawner.hpp>
 #include <ECS/man/entitymanager.hpp>
@@ -28,8 +29,9 @@ struct GameObjectFactory_t{
         auto& entity = m_EntMan.createEntity();
         auto& spw    = m_EntMan.addComponent<SpawnerComponent_t>(entity);
         auto& phy    = m_EntMan.addComponent<PhysicsComponent_t>(entity);
+        auto& pos    = m_EntMan.addComponent<PositionComponent_t>(entity);
         m_EntMan.addComponent<ColliderComponent_t>(entity);
-        phy.posX = x; phy.posY = y;
+        pos.posX = x; pos.posY = y;
         phy.velX = 0;
 
         spw.spawnMethod = callback;

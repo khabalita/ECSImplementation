@@ -11,7 +11,7 @@ InputSystem_t<GameCTX_t>::update(GameCTX_t& g) const {
         input.moveDown  = keyboard.isKeyDown(KEY_S) || keyboard.isKeyDown(KEY_DOWN);
         input.moveLeft  = keyboard.isKeyDown(KEY_A) || keyboard.isKeyDown(KEY_LEFT);
         input.moveRight = keyboard.isKeyDown(KEY_D) || keyboard.isKeyDown(KEY_RIGHT);
-        input.action    = keyboard.isKeyDown(KEY_SPACE);
+        input.jump      = keyboard.isKeyPressed(KEY_SPACE);
         
     }
 }

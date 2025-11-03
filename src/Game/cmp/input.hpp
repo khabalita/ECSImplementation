@@ -14,6 +14,6 @@ struct InputComponent_t : public ECS::ComponentBase_t<InputComponent_t>{
     bool moveRight  { false };
     bool moveUp     { false };
     bool moveDown   { false };
-    bool action     { false }; 
+    bool jump       { false }; 
 
 };

@@ -16,10 +16,11 @@ GameObjectFactory_t::createEntity(uint32_t x, uint32_t y,
     // 1. CARGA DE TEXTURA: Usa el path COMPLETO. Resuelve el error de Raylib.
     auto& ren      = m_EntMan.addComponent<RenderComponent_t>(entity, m_ResMan, std::string(texturePath));
     auto& phy      = m_EntMan.addComponent<PhysicsComponent_t>(entity);
+    auto& pos      = m_EntMan.addComponent<PositionComponent_t>(entity);
     
     ren.w = ren.texture->width;
     ren.h = ren.texture->height;
-    phy.posX = x; phy.posY = y;
+    pos.posX = x; pos.posY = y;
 
     // 2. INYECCIÓN DEL COLLIDER: Usa solo la clave JSON. Resuelve la búsqueda de metadatos.
     

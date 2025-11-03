@@ -43,23 +43,23 @@ template <typename GameCTX_t>
 void
 RenderSystem_t<GameCTX_t>::drawAllEntities(const GameCTX_t& g) const {
     for (const auto& entity : g.getEntities()) {
-        const auto* phy = entity.template getComponent<PhysicsComponent_t>();
+        const auto* pos = entity.template getComponent<PositionComponent_t>();
         const auto* ren = entity.template getComponent<RenderComponent_t>();
 
-        if (phy && ren) {
-            drawEntity(*ren, *phy);
+        if (pos && ren) {
+            drawEntity(*ren, *pos);
         }
     }
 }
 
 template <typename GameCTX_t>
 void
-RenderSystem_t<GameCTX_t>::drawEntity( const RenderComponent_t& ren, const PhysicsComponent_t& phy) const {
+RenderSystem_t<GameCTX_t>::drawEntity( const RenderComponent_t& ren, const PositionComponent_t& pos) const {
  
     if (ren.texture && ren.texture->id !=0) {
         DrawTextureEx(
             *ren.texture,
-            { phy.posX, phy.posY },
+            { pos.posX, pos.posY },
             0.0f,
             1.0f,
             WHITE

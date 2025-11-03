@@ -26,6 +26,10 @@ struct Keyboard_t {
         return false;
     }
 
+    bool isKeyPressed(int key) const noexcept {
+        return (key > 0 && key < TOTAL_KEYS) ? IsKeyPressed(key) : false;
+    }
+
     void updateState() noexcept;
 
 private:

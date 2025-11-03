@@ -59,9 +59,9 @@ int main (){
             [&](const SpawnerComponent_t& sp){ //funcion lambda (explorar mas tarde)
                 const auto* esp = EntityMan.getEntityByID( sp.getEntityID() );
                 if(!esp) return;
-                const auto* phy = esp->getComponent<PhysicsComponent_t>();
-                if (!phy) return;
-                auto& entity = GOFactory.createPlayer(phy->posX, phy->posY);
+                const auto* pos = esp->getComponent<PositionComponent_t>();
+                if (!pos) return;
+                auto& entity = GOFactory.createPlayer(pos->posX, pos->posY);
                 std::cout << "Test Lambda \n";
         }); 
 
@@ -72,10 +72,11 @@ int main (){
         while (Render.update( EntityMan )) {
             float delta = GetFrameTime();
             Input.update( EntityMan);
+            Movement.update ( EntityMan);
             Physics.update ( EntityMan, delta);
-            Movement.update ( EntityMan, delta);
             Collision.update ( EntityMan );
             Spawn.update ( EntityMan );
+            ;
         }
     }catch(...){
         std::cout << "Capturada : \n";
